@@ -1,0 +1,17 @@
+# Alternative to Docker: systemd service (do not run both at once, they share the port).
+# 1. Adjust User, WorkingDirectory and the node path (`which node`) below.
+# 2. sudo cp deploy/masa-plan.service /etc/systemd/system/
+# 3. sudo systemctl daemon-reload && sudo systemctl enable --now masa-plan
+[Unit]
+Description=Masa Plan (muscle gain planner)
+After=network-online.target
+
+[Service]
+User=masaplan
+WorkingDirectory=/opt/masa-plan
+Environment=PORT=8104 HOST=127.0.0.1
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+node_modules/
+/tmp/
+
+# local data (SQLite database) and backups
+data/
+*.db
+*.db-*
+/backups/
+
+# local configuration
+.env*
+!.env.example
+docker-compose.override.yml
+
+# misc
+.DS_Store
+npm-debug.log*

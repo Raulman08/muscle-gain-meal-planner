@@ -1,0 +1,20 @@
+{
+  "name": "masa-plan",
+  "version": "1.0.0",
+  "description": "Plan de ganancia de masa muscular: menú, batch cooking, compra, entreno y peso",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "verify-seed": "node scripts/verify-seed.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^4.22.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

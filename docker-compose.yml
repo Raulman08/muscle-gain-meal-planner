@@ -1,0 +1,18 @@
+services:
+  masa-plan:
+    build: .
+    image: masa-plan:latest
+    container_name: masa-plan
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - PRICE_TTL_HOURS=${PRICE_TTL_HOURS:-24}
+      - PRICES_LIVE=${PRICES_LIVE:-}
+    volumes:
+      # SQLite database lives outside the image (see README "Data and backups").
+      - ${MASA_DATA:-./data}:/app/data
+    # No built-in authentication: by default it only listens on localhost.
+    # Set MASA_BIND in .env to a VPN address (e.g. your Tailscale IP) or 0.0.0.0
+    # only on a trusted network. See README "Security".
+    ports:
+      - "${MASA_BIND:-127.0.0.1}:${MASA_PORT:-8104}:8104"
