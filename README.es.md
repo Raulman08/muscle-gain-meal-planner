@@ -1,5 +1,18 @@
 # Masa Plan
 
+<p align="center">
+  <img src="docs/screenshots/menu-mobile.png" width="19%" alt="Menú diario con kcal y macros">
+  <img src="docs/screenshots/cocina-mobile.png" width="19%" alt="Sesión de batch cooking paso a paso">
+  <img src="docs/screenshots/compra-mobile.png" width="19%" alt="Lista de la compra con precios">
+  <img src="docs/screenshots/entreno-mobile.png" width="19%" alt="Registro de entreno por serie">
+  <img src="docs/screenshots/peso-mobile.png" width="19%" alt="Gráfica de peso con banda objetivo">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/menu-desktop.png" width="49%" alt="Menú en escritorio">
+  <img src="docs/screenshots/compra-desktop.png" width="49%" alt="Compra en escritorio">
+</p>
+
 Aplicación web autoalojada (PWA) para seguir un plan de ganancia de masa muscular: menú semanal pensado para batch cooking, lista de la compra con comparador de supermercados, rutina de entrenamiento en casa con registro por serie y seguimiento semanal del peso que avisa cuándo comer más.
 
 Todo se guarda en un único fichero SQLite en tu propio servidor, así que el móvil, la tablet y el ordenador ven el mismo plan.
@@ -21,8 +34,8 @@ Además: instalable como PWA, caché sin conexión con service worker (solo HTTP
 ## Arranque rápido con Docker
 
 ```bash
-git clone https://github.com/Raulman08/masa-plan.git
-cd masa-plan
+git clone https://github.com/Raulman08/muscle-gain-meal-planner.git
+cd muscle-gain-meal-planner
 cp .env.example .env        # opcional: dirección de escucha, puerto, zona horaria
 docker compose up -d --build
 ```
